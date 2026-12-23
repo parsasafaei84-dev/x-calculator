@@ -1,0 +1,43 @@
+{
+  "name": "x-calculator",
+  "version": "2.0.0",
+  "description": "Scientific and engineering calculator for Windows",
+  "main": "main.js",
+  "author": "X Calculator",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.js",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --win nsis"
+  },
+  "dependencies": {
+    "mathjs": "^14.8.1"
+  },
+  "devDependencies": {
+    "electron": "^34.3.0",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.25.0"
+  },
+  "build": {
+    "appId": "com.xcalculator.desktop",
+    "productName": "X Calculator",
+    "directories": { "output": "dist-installers" },
+    "files": [
+      "main.js",
+      "dist/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "artifactName": "X-Calculator-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "X Calculator"
+    }
+  }
+}
