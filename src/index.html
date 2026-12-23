@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';">
+<title>X Calculator</title>
+<style>
+:root{font-family:Inter,"Segoe UI",sans-serif;color:#20272c;background:#c5cbd0}
+*{box-sizing:border-box}body{margin:0;padding:20px;background:linear-gradient(145deg,#e1e5e8,#aab2b8);min-height:100vh}
+.shell{max-width:430px;margin:auto;padding:17px;border-radius:26px;background:linear-gradient(145deg,#f1f3f4,#9ba4aa);box-shadow:12px 14px 28px #737c824d,-8px -8px 20px #ffffff9c;border:1px solid #ffffffa6}
+.brand{display:flex;justify-content:space-between;align-items:center;margin:0 4px 13px;color:#303a40;font-weight:800;letter-spacing:3px}.brand small{font-size:9px;letter-spacing:1.5px;color:#59656c}
+.screen{background:linear-gradient(180deg,#c8d3b6,#aebd9b);border:7px solid #626d70;border-radius:10px;padding:12px 14px;min-height:126px;box-shadow:inset 0 3px 12px #34402c55,0 2px 2px #fff;margin-bottom:12px;color:#253328}
+.status{display:flex;justify-content:space-between;font:700 10px monospace;opacity:.75}.expression{height:31px;text-align:right;font:16px monospace;overflow:hidden;white-space:nowrap;margin-top:8px}.result{font: bold 34px monospace;text-align:right;overflow:hidden;white-space:nowrap}.subrow{display:flex;justify-content:space-between;font:10px monospace;opacity:.7;margin-top:3px}
+.controls{display:flex;gap:7px;margin:9px 0}.controls select,.controls button{border:1px solid #929ca2;border-radius:8px;padding:7px;background:#dce1e4;color:#273138;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.key{height:53px;border:1px solid #ffffffa8;border-radius:11px;background:linear-gradient(145deg,#f8f9fa,#c3cbd0);box-shadow:3px 4px 7px #68747a55,-2px -2px 5px #fff9;font-size:15px;font-weight:700;color:#273238;cursor:pointer}.key:active{transform:translateY(2px);box-shadow:inset 2px 2px 5px #68747a55}.key.fn{background:linear-gradient(145deg,#dce2e5,#aeb9bf);font-size:13px}.key.op{background:linear-gradient(145deg,#e9edf0,#bdc8ce);color:#164d69}.key.eq{background:linear-gradient(145deg,#3b758b,#17475c);color:white}.key.danger{color:#a32e2e}.bottom{display:flex;justify-content:space-between;margin-top:12px;color:#59636a;font-size:10px;font-weight:700;letter-spacing:1px}.history{margin-top:12px;border-top:1px solid #89949a;padding-top:8px}.history h3{font-size:11px;margin:0 0 5px;letter-spacing:1px;color:#47535a}.history-list{max-height:90px;overflow:auto;font:11px monospace;color:#344148}.history-item{display:flex;justify-content:space-between;padding:3px 2px;border-bottom:1px solid #ffffff70;cursor:pointer}
+@media(max-width:420px){body{padding:8px}.shell{padding:12px}.key{height:49px}.grid{gap:6px}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="brand"><span>X CALCULATOR</span><small>SCIENTIFIC • 2.0</small></header>
+  <section class="screen" aria-live="polite">
+    <div class="status"><span id="mode">DEG</span><span id="precision">64 DIGITS</span><span id="memoryFlag">M</span></div>
+    <div class="expression" id="expression">Ready</div>
+    <div class="result" id="result">0</div>
+    <div class="subrow"><span id="angleLabel">ANGLE: DEG</span><span id="ansLabel">ANS: —</span></div>
+  </section>
+  <div class="controls">
+    <button id="angle">DEG</button>
+    <select id="digits" aria-label="Precision"><option value="16">16 digits</option><option value="32">32 digits</option><option value="50">50 digits</option><option value="64" selected>64 digits</option></select>
+    <button id="clearHistory">CLEAR HISTORY</button>
+  </div>
+  <section class="grid" id="keys">
+    <button class="key fn" data-insert="sin(">sin</button><button class="key fn" data-insert="cos(">cos</button><button class="key fn" data-insert="tan(">tan</button><button class="key fn" data-insert="log(">log</button><button class="key fn" data-insert="ln(">ln</button>
+    <button class="key fn" data-insert="asin(">sin⁻¹</button><button class="key fn" data-insert="acos(">cos⁻¹</button><button class="key fn" data-insert="atan(">tan⁻¹</button><button class="key fn" data-insert="sqrt(">√</button><button class="key fn" data-insert="^">xʸ</button>
+    <button class="key fn" data-insert="sinh(">sinh</button><button class="key fn" data-insert="cosh(">cosh</button><button class="key fn" data-insert="tanh(">tanh</button><button class="key fn" data-insert="abs(">abs</button><button class="key fn" data-insert="!">x!</button>
+    <button class="key" data-insert="7">7</button><button class="key" data-insert="8">8</button><button class="key" data-insert="9">9</button><button class="key op" data-insert="/">÷</button><button class="key danger" data-action="back">⌫</button>
+    <button class="key" data-insert="4">4</button><button class="key" data-insert="5">5</button><button class="key" data-insert="6">6</button><button class="key op" data-insert="*">×</button><button class="key danger" data-action="clear">AC</button>
+    <button class="key" data-insert="1">1</button><button class="key" data-insert="2">2</button><button class="key" data-insert="3">3</button><button class="key op" data-insert="-">−</button><button class="key op" data-insert="+">+</button>
+    <button class="key" data-insert="0">0</button><button class="key" data-insert=".">.</button><button class="key fn" data-insert="(">(</button><button class="key fn" data-insert=")">)</button><button class="key eq" data-action="equals">=</button>
+    <button class="key fn" data-insert="pi">π</button><button class="key fn" data-insert="e">e</button><button class="key fn" data-insert="i">i</button><button class="key fn" data-insert="%">%</button><button class="key fn" data-insert="^2">x²</button>
+    <button class="key fn" data-action="mc">MC</button><button class="key fn" data-action="mr">MR</button><button class="key fn" data-action="mplus">M+</button><button class="key fn" data-action="mminus">M−</button><button class="key fn" data-action="ans">Ans</button>
+  </section>
+  <div class="bottom"><span>ENGINEERING MODE</span><span>PRECISION CONTROL</span></div>
+  <section class="history"><h3>CALCULATION HISTORY</h3><div class="history-list" id="history"><div>History is empty</div></div></section>
+</main>
+<script src="./renderer.js"></script>
+</body></html>
