@@ -8,7 +8,7 @@
   "scripts": {
     "build": "node build.js",
     "start": "npm run build && electron .",
-    "dist": "npm run build && electron-builder --win nsis"
+    "dist": "npm run build && electron-builder --win nsis --publish never"
   },
   "dependencies": {
     "mathjs": "^14.8.1"
